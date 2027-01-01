@@ -461,10 +461,12 @@ private extension AlertCatalogRegistry {
             "Sensor",
             .cgmExpired
         ),
+        // Fork change: upstream has this at .timeSensitive. Critical here so a
+        // failed sensor sounds like an alarm overnight and ignores snoozes.
         addEntry(
             "G7CGMManager",
             "sensorFailed",
-            .timeSensitive,
+            .critical,
             "Sensor Failed",
             "Sensor",
             .cgmReplacementNeeded

@@ -34,7 +34,9 @@ import Testing
             ("Medtrum", "com.nightscout.medtrumkit.patch-occlusion"), // single-s (future MedtrumKit)
             ("Medtrum", "com.nightscout.medtrumkit.patch-fault"),
             ("Medtrum", "com.nightscout.medtrumkit.patch-empty"),
-            ("trio.aps", "loop.notActive")
+            ("trio.aps", "loop.notActive"),
+            // Fork change: .timeSensitive upstream
+            ("G7CGMManager", "sensorFailed")
         ]
     ) func criticalEntries(manager: String, alertID: String) {
         #expect(AlertCatalogRegistry.lookup(id(manager, alertID))?.interruptionLevel == .critical)
@@ -58,13 +60,12 @@ import Testing
             ("LibreLoopCGMManager", "sensorExpiry.warning2h"),
             ("LibreLoopCGMManager", "sensorExpiry.sessionEnded"),
             ("LibreLoopCGMManager", "sensorAttention"),
-            // G7 matches LibreLoop row for row: every CGM lifecycle alert is
-            // .timeSensitive. Not .critical — once readings stop,
+            // G7 matches LibreLoop row for row, except sensorFailed (.critical
+            // in this fork): every other CGM lifecycle alert is .timeSensitive. Not .critical — once readings stop,
             // loop.notActive escalates on its own; and not .active, the same
             // escalation the catalog applies to LibreLoop's 24h warning.
             ("G7CGMManager", "sensorExpiringSoon"),
             ("G7CGMManager", "sensorExpiringImminently"),
-            ("G7CGMManager", "sensorFailed"),
             ("G7CGMManager", "sensorExpired"),
             ("G7CGMManager", "sessionEnded"),
             ("G7CGMManager", "connectionRefused"),
